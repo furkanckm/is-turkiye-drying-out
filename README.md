@@ -49,7 +49,7 @@ The three emission scenarios stay close until about 2040, then separate. By 2100
 - These are scenarios, not forecasts. The models disagree with each other, and the shaded range shows by how much.
 - The maps show change, not the drought level itself. The 1995–2014 period was already slightly dry (country average −0.2), so actual levels are similar to the map or a little drier. With high emissions, the country average for 2080–2099 is −2.6.
 - ERA5 combines observations with a weather model. It isn't a direct record from weather stations.
-- I didn't test whether the drop in rainfall is statistically significant.
+- The drop in rainfall is not statistically significant (Kendall trend test, 1976–2025, p = 0.18). The rise in temperature is (p < 0.001).
 
 ## Run it yourself
 
