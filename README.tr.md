@@ -49,7 +49,7 @@ Grafikteki SPEI-12, 12 aylık yağışı buharlaşmayla kaybedilebilecek suyla k
 - Bunlar senaryo, tahmin değil. Modeller birbiriyle tam anlaşmıyor, gölge ne kadar ayrıştıklarını gösteriyor.
 - Haritalar kuraklık düzeyini değil, değişimi gösteriyor. 1995–2014 zaten biraz kuraktı (ülke ortalaması −0,2), yani gerçek düzey haritadakine yakın ya da biraz daha kurak. Yüksek emisyonda 2080–2099 ülke ortalaması −2,6.
 - ERA5 gözlemleri bir hava modeliyle birleştirir, doğrudan istasyon ölçümü değildir.
-- Yağıştaki düşüş istatistiksel olarak anlamlı değil (Kendall eğilim testi, 1976–2025, p = 0,18). Sıcaklıktaki artış anlamlı (p < 0,001).
+- Yağıştaki düşüş istatistiksel olarak anlamlı değil (doğrusal regresyonun eğimi için t testi, 1976–2025, p = 0,13). Sıcaklıktaki artış anlamlı (p < 0,001).
 
 Çalıştırma adımları, veri dosyaları ve kaynaklar: [README.md](README.md)
 
