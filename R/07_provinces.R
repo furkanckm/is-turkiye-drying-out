@@ -9,7 +9,7 @@ stopifnot(nrow(provinces) == 81)
 
 selected <- bind_rows(mutate(head(provinces, 5), group = "Most affected"),
                       mutate(tail(provinces, 3), group = "Least affected")) |>
-  mutate(province = factor(province, levels = rev(province)))
+  mutate(province = factor(province, levels = rev(province)), group = factor(group, levels = unique(group)))
 
 signed <- function(x) sub("-", "−", formatC(x, format = "f", digits = 1))
 low_high <- c(Low = scenario_colours[["Low emissions (SSP1-2.6)"]], High = scenario_colours[["High emissions (SSP5-8.5)"]])
