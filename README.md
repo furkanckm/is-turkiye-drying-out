@@ -2,88 +2,87 @@
 
 [Türkçe](README.tr.md)
 
-**Türkiye is drying. How much further it goes depends largely on emissions.**
+Yes. How much drier it gets depends largely on emissions.
 
-This project looks at how drought has changed in Türkiye since the 1950s and how it could change by 2100. It combines observed climate data (ERA5) with climate model projections (CMIP6), written entirely in R.
+I looked at Türkiye's temperature and rainfall since the 1950s, then at what climate models project up to 2100, for the whole country and for each of its 81 provinces. Everything is done in R, and you can rerun it from the raw data.
 
 ![Drought change in Türkiye's 81 provinces, 2080–2099](output/fig3_province_map.png)
 
-## Key findings
+These maps show how far each province's drought index moves by 2080–2099, compared with 1995–2014. With high emissions, 57 provinces fall in the "extremely dry" class and the other 24 in "severely dry". With low emissions, 56 are "mildly dry" and 25 show no clear change. No province gets clearly wetter in either case.
 
-- **It is getting hotter.** The 2016–2025 average temperature was 12.7 °C, against a 1961–1990 normal of 10.9 °C.
-- **It is getting less rain, but not in a straight line.** Precipitation in 2016–2025 was 8% below normal. The decade 1956–1965 was just as dry, so rainfall alone does not explain the drying.
-- **Emissions decide the second half of the century.** The scenarios stay close until about 2040. By 2100 the drought index is about −0.8 with low emissions and −2.7 with high emissions. Values below −2 mean extreme drought.
-- **With high emissions, no province is spared.** In 2080–2099, the change puts 57 of 81 provinces in the "extremely dry" class and 24 in "severely dry". With low emissions, 56 are "mildly dry" and 25 show no clear change.
+The five provinces that dry the most under high emissions are Afyonkarahisar, Denizli, Uşak, Eskişehir and Konya. Rize dries the least, and it still drops by 1.6.
 
-## Figures
+![Most and least affected provinces](output/fig5_provinces.png)
 
-### Precipitation and temperature by decade, 1956–2025
+## What has already happened
+
+![Temperature stripes, 1950–2025](output/fig4_temperature_stripes.png)
+
+Each stripe is one year. Since 1998, only 2011 has been cooler than normal.
+
 ![Decadal precipitation and temperature](output/fig1_decadal_precip_temp.png)
 
-### Drought index under three emission scenarios, 1950–2100
+The last ten years (2016–2025) averaged 12.7 °C. The 1961–1990 normal was 10.9 °C, and most of the rise came after the mid-1990s.
+
+Rainfall is less tidy. It was 8% below normal in 2016–2025, but 1956–1965 was just as dry. Rainfall alone doesn't explain the drying. Heat matters too, because warmer air pulls more water out of the soil.
+
+## What could happen next
+
 ![SPEI-12 scenarios](output/fig2_spei_scenarios.png)
 
-SPEI-12 compares 12 months of rainfall with the water lost to evaporation. Zero is normal, negative is dry.
+The chart uses SPEI-12, a drought index that compares 12 months of rainfall with the water that could be lost to evaporation. Zero is normal, negative is dry, and anything below −2 counts as extreme drought.
 
-## Method
+The three emission scenarios stay close until about 2040, then separate. By 2100 the low-emission line is near −0.9 and the high-emission line near −2.8. The high-emission line crosses −2 around 2070.
 
-1. **Download:** yearly temperature and precipitation, SPEI-12 for three scenarios, and gridded SPEI-12 maps.
-2. **Clean:** one table per year for temperature and precipitation, and one continuous 1950–2100 series per scenario. Decade averages are compared with the 1961–1990 normal.
-3. **Provinces:** an area-weighted average of the 0.25° grid inside each of the 81 province borders.
-4. **Uncertainty:** model median with the 10th–90th percentile range, not a single line.
+## How I did it
 
-## Reproduce
+- Temperature and rainfall come from ERA5. I averaged them by decade and compared them with the 1961–1990 normal.
+- The drought index comes from the CMIP6 climate models. The lines show the model median, smoothed over five years, and the shading covers the middle 80% of models (10th to 90th percentile).
+- For the maps, I took the 0.25° grid and calculated an area-weighted average inside each province border.
 
-Run from the project root, in this order:
+## What to keep in mind
 
-```r
-source("R/01_download.R")      # download the data (needs internet)
-source("R/02_clean.R")  # clean
-source("R/03_decades.R")     # figure 1
-source("R/04_scenarios.R")   # figure 2
-source("R/05_province_map.R")    # figure 3
-```
+- These are scenarios, not forecasts. The models disagree with each other, and the shaded range shows by how much.
+- The maps show change, not the drought level itself. The 1995–2014 period was already slightly dry (country average −0.2), so actual levels are similar to the map or a little drier. With high emissions, the country average for 2080–2099 is −2.6.
+- ERA5 combines observations with a weather model. It isn't a direct record from weather stations.
+- I didn't test whether the drop in rainfall is statistically significant.
 
-Built with R 4.5.1. Packages:
+## Run it yourself
+
+I used R 4.5.1. Install the packages once:
 
 ```r
 install.packages(c("jsonlite", "dplyr", "tibble", "readr", "tidyr", "ggplot2", "patchwork", "zoo", "sf", "terra"))
 ```
 
-| Folder | Content |
+Then run the scripts in order from the project root:
+
+```r
+source("R/01_download.R")      # download the data (needs internet)
+source("R/02_clean.R")         # clean it
+source("R/03_decades.R")       # figure 1
+source("R/04_scenarios.R")     # figure 2
+source("R/05_province_map.R")  # figure 3
+source("R/06_stripes.R")       # figure 4
+source("R/07_provinces.R")     # figure 5
+```
+
+The figures are saved in `output/` as PDF and PNG. The large grid and border files aren't in the repo; the first script downloads them.
+
+## Data files
+
+| File | What's in it |
 |---|---|
-| `R/` | Scripts, numbered in running order; `00_theme.R` holds the shared theme and colours |
-| `data/raw/` | Downloaded data. The large grid and border files are not in the repo; `01_download.R` downloads them |
-| `data/clean/` | Data used in the figures |
-| `output/` | Figures as PDF and PNG |
-
-## Data dictionary
-
-| File | Column | Meaning |
-|---|---|---|
-| `raw/era5_annual.csv` | `year` | Year, 1950–2025 |
-| | `variable` | `tas`: mean temperature (°C), `pr`: total precipitation (mm) |
-| | `value` | Country average |
-| `raw/spei12.csv` | `scenario` | `historical`, `ssp126` (low), `ssp245` (medium), `ssp585` (high emissions) |
-| | `statistic` | `median`, `p10`, `p90` across models |
-| | `value` | SPEI-12 value |
-| `clean/climate_annual.csv` | `tas`, `pr` | Yearly mean temperature (°C) and total precipitation (mm) |
-| `clean/spei12_wide.csv` | `period` | `historical` or `projection` |
-| | `median`, `p10`, `p90` | Model median and range |
-| `clean/province_spei_2080_2099.csv` | `province` | Province |
-| | `low`, `high` | Change in SPEI-12 under low and high emissions, relative to 1995–2014 |
-
-## Limitations
-
-- Projections are not forecasts. The models do not fully agree, which is why the range is shown.
-- The province maps show how far SPEI-12 moves from its 1995–2014 average. That period was already close to normal (country average −0.2), so the drought level itself is similar or slightly drier than the map suggests. With high emissions the country average for 2080–2099 is −2.6, which is extreme drought.
-- ERA5 is a reanalysis (observations combined with a weather model), not direct station measurements.
+| `data/raw/era5_annual.csv` | Country averages by `year`, 1950–2025. `variable` is `tas` (mean temperature, °C) or `pr` (total precipitation, mm) |
+| `data/raw/spei12.csv` | SPEI-12 by `year`, `scenario` and `statistic` (`median`, `p10`, `p90`). Scenarios are `historical`, `ssp126` (low), `ssp245` (medium) and `ssp585` (high emissions) |
+| `data/clean/climate_annual.csv` | Temperature and precipitation, one row per year |
+| `data/clean/spei12_wide.csv` | The same index with one column per statistic. `period` is `historical` or `projection` |
+| `data/clean/province_spei_2080_2099.csv` | Change in SPEI-12 for each province, relative to 1995–2014, under `low` and `high` emissions |
+| `data/province_codes.csv` | Province names and plate codes |
 
 ## Sources
 
-- [World Bank Climate Change Knowledge Portal](https://climateknowledgeportal.worldbank.org/): ERA5 (Copernicus / ECMWF) and the CMIP6 multi-model ensemble. Accessed 2 December 2026.
-- [geoBoundaries](https://www.geoboundaries.org/): province borders.
-
-## Author
+- [World Bank Climate Change Knowledge Portal](https://climateknowledgeportal.worldbank.org/): ERA5 (Copernicus / ECMWF) and the CMIP6 multi-model ensemble, accessed 2 December 2026
+- [geoBoundaries](https://www.geoboundaries.org/): province borders (OpenStreetMap)
 
 Furkan Çakmak, Department of Statistics, Eskişehir Technical University
