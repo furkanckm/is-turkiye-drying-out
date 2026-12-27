@@ -6,6 +6,10 @@ Evet. Ne kadar daha kuruyacağı büyük ölçüde emisyonlara bağlı.
 
 Önce 1950'lerden bugüne sıcaklığa ve yağışa baktım, sonra iklim modellerinin 2100'e kadar ne öngördüğüne. Bunu hem ülke geneli hem de 81 il için yaptım. Projenin tamamı R ile yazıldı ve ham veriden yeniden çalıştırılabiliyor.
 
+[![Proje afişi](poster/poster.png)](poster/poster.pdf)
+
+Afişin A1 PDF hâli: [poster/poster.pdf](poster/poster.pdf)
+
 ![81 ilde kuraklık değişimi, 2080–2099](output/fig3_province_map.png)
 
 Haritalar, her ilin kuraklık endeksinin 2080–2099'da 1995–2014'e göre ne kadar değiştiğini gösteriyor. Yüksek emisyonda 57 il "aşırı kurak", kalan 24 il "şiddetli kurak" sınıfına giriyor. Düşük emisyonda 56 il "hafif kurak", 25 ilde belirgin değişim yok. İki durumda da belirgin biçimde ıslaklaşan il yok.

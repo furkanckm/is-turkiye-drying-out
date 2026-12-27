@@ -6,6 +6,10 @@ Yes. How much drier it gets depends largely on emissions.
 
 I looked at Türkiye's temperature and rainfall since the 1950s, then at what climate models project up to 2100, for the whole country and for each of its 81 provinces. Everything is done in R, and you can rerun it from the raw data.
 
+[![Project poster](poster/poster.png)](poster/poster.pdf)
+
+The poster as an A1 PDF: [poster/poster.pdf](poster/poster.pdf)
+
 ![Drought change in Türkiye's 81 provinces, 2080–2099](output/fig3_province_map.png)
 
 These maps show how far each province's drought index moves by 2080–2099, compared with 1995–2014. With high emissions, 57 provinces fall in the "extremely dry" class and the other 24 in "severely dry". With low emissions, 56 are "mildly dry" and 25 show no clear change. No province gets clearly wetter in either case.
