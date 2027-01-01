@@ -6,7 +6,7 @@ suppressPackageStartupMessages({ library(sf); library(terra) })
 
 # Province boundaries and names
 province_names <- read_csv("data/province_codes.csv", show_col_types = FALSE)
-provinces <- st_read("data/raw/grid/tur_province_borders.geojson", quiet = TRUE) |>
+provinces <- st_read("data/raw/tur_province_borders.geojson", quiet = TRUE) |>
   mutate(plate = as.integer(sub("TR-", "", shapeISO))) |>
   left_join(province_names, by = "plate") |>
   select(plate, province)

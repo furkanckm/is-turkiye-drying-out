@@ -1,4 +1,4 @@
-# Data download: World Bank CCKP API (ERA5, CMIP6 SPEI-12) and province boundaries
+# Data download: World Bank CCKP API (ERA5, CMIP6 SPEI-12)
 
 if (basename(getwd()) == "R" && file.exists("../R/00_theme.R")) setwd("..")
 
@@ -56,7 +56,7 @@ spei12 <- bind_rows(spei_historical, spei_future) |>
 
 write_csv(spei12, "data/raw/spei12.csv")
 
-# ---- 3. Grid files for the maps and province boundaries ----
+# ---- 3. Grid files for the maps ----
 dir.create("data/raw/grid", recursive = TRUE, showWarnings = FALSE)
 s3 <- "https://wbg-cckp.s3.us-west-2.amazonaws.com/data/cmip6-x0.25/spei12/"
 for (sc in c("ssp126", "ssp585")) {
@@ -66,8 +66,4 @@ for (sc in c("ssp126", "ssp585")) {
                    s3, sc, sc)
     download.file(url, file, mode = "wb", quiet = TRUE)
   }
-}
-if (!file.exists("data/raw/grid/tur_province_borders.geojson")) {
-  meta <- fromJSON("https://www.geoboundaries.org/api/current/gbOpen/TUR/ADM1/")
-  download.file(meta$gjDownloadURL, "data/raw/grid/tur_province_borders.geojson", mode = "wb", quiet = TRUE)
 }

@@ -56,7 +56,7 @@ The three emission scenarios stay close until about 2040, then separate. By 2100
 I used R 4.5.1. Install the packages once:
 
 ```r
-install.packages(c("jsonlite", "dplyr", "tibble", "readr", "tidyr", "ggplot2", "patchwork", "zoo", "sf", "terra"))
+install.packages(c("jsonlite", "dplyr", "tibble", "readr", "tidyr", "ggplot2", "patchwork", "zoo", "sf", "terra", "showtext"))
 ```
 
 Then run the scripts in order from the project root:
@@ -69,9 +69,21 @@ source("R/04_scenarios.R")     # figure 2
 source("R/05_province_map.R")  # figure 3
 source("R/06_stripes.R")       # figure 4
 source("R/07_provinces.R")     # figure 5
+source("R/08_poster_figures.R") # the same charts in the poster's style
 ```
 
-The figures are saved in `output/` as PDF and PNG. The large grid and border files aren't in the repo; the first script downloads them.
+Figures 1–5 are saved in `output/` and the poster versions in `poster/figures/`, as PDF and PNG. They use the same data; only the colours and fonts differ. The large grid files aren't in the repo; the first script downloads them.
+
+To rebuild the poster itself, install [Typst](https://typst.app/) and run `typst compile --font-path poster/fonts poster/poster.typ`.
+
+## What's in the repo
+
+| Folder | What's in it |
+|---|---|
+| `R/` | Scripts for downloading, cleaning and plotting |
+| `data/` | Raw and cleaned data |
+| `output/` | Figures 1–5 as separate files |
+| `poster/` | The A1 poster (PDF, PNG), its layout file, its figures and fonts |
 
 ## Data files
 
@@ -82,11 +94,13 @@ The figures are saved in `output/` as PDF and PNG. The large grid and border fil
 | `data/clean/climate_annual.csv` | Temperature and precipitation, one row per year |
 | `data/clean/spei12_wide.csv` | The same index with one column per statistic. `period` is `historical` or `projection` |
 | `data/clean/province_spei_2080_2099.csv` | Change in SPEI-12 for each province, relative to 1995–2014, under `low` and `high` emissions |
+| `data/raw/tur_province_borders.geojson` | Province borders, as downloaded in December 2026 |
 | `data/province_codes.csv` | Province names and plate codes |
 
 ## Sources
 
 - [World Bank Climate Change Knowledge Portal](https://climateknowledgeportal.worldbank.org/): ERA5 (Copernicus / ECMWF) and the CMIP6 multi-model ensemble, accessed 2 December 2026
-- [geoBoundaries](https://www.geoboundaries.org/): province borders (OpenStreetMap)
+- [geoBoundaries](https://www.geoboundaries.org/): province borders (© OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)). geoBoundaries has since switched to another source for Türkiye, so the version I used is kept in this repo.
+- Fonts: Fira Sans and Young Serif, SIL Open Font License
 
 Furkan Çakmak, Department of Statistics, Eskişehir Technical University
